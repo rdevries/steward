@@ -51,6 +51,7 @@
     add('GiftChristmasTree',    'GiftChristmasTree');
     add('GiftGhostShip',        'GiftGhostShip');
     add('BalloonMarket_mini',   'BalloonMarket_mini');
+    add('Smokehouse_Mini',      'Smokehouse_Mini');
 
     // Gem producers (collect section's gem pit table)
     add('GemPit',           'GemPit');
