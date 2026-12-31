@@ -451,7 +451,7 @@ Checked live on 2026-11-09 with the steward "Dump mine buffs" diagnostic
 - One zone buff is offered on a production row: `ProvisionerBuffArtificerStudy1` (Engineering
   Manual, type 8, target `SiegeWorkshop`, seen in a mine buff dump). Steward sends it to grid 0,
   as the star menu does for zone buffs. Applied means `mZoneBuffManager.isBuffRunning(name)` is
-  true within 15 s. An apply by steward was not seen live yet.
+  true within 15 s. One apply by steward was seen live.
 - The zone buff manager keeps running zone buffs in its own list, not in `productionBuff`. When a
   zone buff starts, the manager removes the running ones with the same `GetExclusivityGroup()`.
   The star menu asks the player first. Steward asks `getBuffInExclusivityGroup_vector(group)` and

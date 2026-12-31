@@ -2280,12 +2280,6 @@ t.test('queue buffs: only the manual is offered as a zone buff, and only for its
     }
     assert.deepStrictEqual(offered(s.buffs.queueBuffCandidates('SiegeWorkshop')), ['ByName', MANUAL]);
     assert.deepStrictEqual(offered(s.buffs.queueBuffCandidates('Barracks')), []);
-    // Only the manual loses its effect text, which is too long for the list.
-    var effects = {};
-    s.buffs.queueBuffCandidates('SiegeWorkshop').forEach(function (e) { effects[e.name] = e.effect; });
-    assert.strictEqual(effects[MANUAL], '');
-    assert.strictEqual(effects.ByName, s.buffs.effectText('ByName'));
-    assert.notStrictEqual(effects.ByName, '');
     assert.strictEqual(s.buffs.queueBuffMatch(MANUAL, 'SiegeWorkshop'), true);
     assert.strictEqual(s.buffs.queueBuffMatch(MANUAL, 'Barracks'), false);
     assert.strictEqual(s.buffs.queueBuffMatch('OtherZone', 'SiegeWorkshop'), false);
@@ -2293,6 +2287,27 @@ t.test('queue buffs: only the manual is offered as a zone buff, and only for its
     // The readers of the other owners still refuse it.
     assert.deepStrictEqual(names(s.buffs.buildingBuffs('SiegeWorkshop', false)), ['ByName']);
     assert.strictEqual(s.buffs.buildingBuffMatch(MANUAL, 'SiegeWorkshop', false), false);
+});
+
+t.test('queue buffs: the manual shows only the first sentence of its text, other buffs all of it', function () {
+    var s = siegeActing();
+    var text = '';
+    s.H.host.loca.GetText = function (cat, key) { return cat === 'DES' ? text : key; };
+    function effects() {
+        var out = {};
+        s.buffs.queueBuffCandidates('SiegeWorkshop').forEach(function (e) { out[e.name] = e.effect; });
+        return out;
+    }
+    var first = 'Improves the production speed of Siege Workshops by 100%.';
+    ['\n', '\r\n', ' ', '<br>'].forEach(function (gap) {
+        text = first + gap + 'Zone buff. Affects only Siege Workshops.' + gap + 'Duration: 24 hours.';
+        assert.strictEqual(effects()[MANUAL], first, JSON.stringify(gap));
+        assert.strictEqual(effects().ByName, text);
+    });
+    text = 'Speed x1.5 for workshops. Zone buff.';
+    assert.strictEqual(effects()[MANUAL], 'Speed x1.5 for workshops.');
+    text = 'No sentence end';
+    assert.strictEqual(effects()[MANUAL], text);
 });
 
 t.test('queueBuff sends the manual to the zone once and verifies on the running buff', function () {

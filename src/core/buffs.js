@@ -852,16 +852,25 @@
         return QUEUE_ZONE_BUFFS.indexOf(name) !== -1 && buffTypeOf(name) === ZONE_BUFF_TYPE;
     }
 
+    // The text up to its first sentence end, or all of it when there is none. A
+    // point inside a number ends no sentence: a space, a line break, markup or
+    // the end of the text has to follow.
+    function firstSentence(text) {
+        var end = text.search(/[.!?](\s|<|$)/);
+        return end === -1 ? text : text.substring(0, end + 1);
+    }
+
     // The candidates of a queue building for its production row: those of
     // buildingBuffCandidates, with the zone buffs of QUEUE_ZONE_BUFFS offered.
-    // Those carry no effect text: it is too long for the drop-down of a row.
+    // Their effect is only the first sentence of the game's text: the rest
+    // (kind, target, duration) is too long for the drop-down of a row.
     function queueBuffCandidates(buildingName) {
         var all = candidatesOnce(buildingName, false);
         for (var i = 0; i < all.length; i++) {
             if (!isQueueZoneBuff(all[i].name)) continue;
             all[i].offered = true;
             all[i].reason = '';
-            all[i].effect = '';
+            all[i].effect = firstSentence(all[i].effect);
         }
         return all;
     }
