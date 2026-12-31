@@ -2280,6 +2280,12 @@ t.test('queue buffs: only the manual is offered as a zone buff, and only for its
     }
     assert.deepStrictEqual(offered(s.buffs.queueBuffCandidates('SiegeWorkshop')), ['ByName', MANUAL]);
     assert.deepStrictEqual(offered(s.buffs.queueBuffCandidates('Barracks')), []);
+    // Only the manual loses its effect text, which is too long for the list.
+    var effects = {};
+    s.buffs.queueBuffCandidates('SiegeWorkshop').forEach(function (e) { effects[e.name] = e.effect; });
+    assert.strictEqual(effects[MANUAL], '');
+    assert.strictEqual(effects.ByName, s.buffs.effectText('ByName'));
+    assert.notStrictEqual(effects.ByName, '');
     assert.strictEqual(s.buffs.queueBuffMatch(MANUAL, 'SiegeWorkshop'), true);
     assert.strictEqual(s.buffs.queueBuffMatch(MANUAL, 'Barracks'), false);
     assert.strictEqual(s.buffs.queueBuffMatch('OtherZone', 'SiegeWorkshop'), false);

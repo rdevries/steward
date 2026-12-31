@@ -854,12 +854,14 @@
 
     // The candidates of a queue building for its production row: those of
     // buildingBuffCandidates, with the zone buffs of QUEUE_ZONE_BUFFS offered.
+    // Those carry no effect text: it is too long for the drop-down of a row.
     function queueBuffCandidates(buildingName) {
         var all = candidatesOnce(buildingName, false);
         for (var i = 0; i < all.length; i++) {
             if (!isQueueZoneBuff(all[i].name)) continue;
             all[i].offered = true;
             all[i].reason = '';
+            all[i].effect = '';
         }
         return all;
     }
